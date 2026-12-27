@@ -8,9 +8,14 @@ import { z } from "zod";
 
 const app = express();
 app.use(express.json());
-
+app.get("/health", (_req, res) => {
+  res.json({
+    status: "healthy",
+    service: "twiggy-genie-mcp"
+  });
+});
 const API_BASE = process.env.API_BASE || "http://localhost:3000";
-const PORT = Number(process.env.MCP_PORT) || 3001;
+const PORT = Number(process.env.PORT) || Number(process.env.MCP_PORT) || 3001;
 
 interface UserProfile {
   diet?: "veg" | "jain" | "eggetarian" | "nonveg";
